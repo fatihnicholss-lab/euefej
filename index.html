@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutaba'ah Yaumiyah 2D - Catatan Amalan Harian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 44px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .header-top h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .coin-badge, .streak-badge, .sound-toggle {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .coin-badge {
+      background: rgba(251, 191, 36, 0.28);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fef9c3;
+    }
+
+    .sound-toggle {
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .date-nav button {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .date-nav button:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .date-display {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #34d399;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Jadwal Sholat Bandung & Sekitarnya */
+    .prayer-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .prayer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .area-select {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .next-prayer-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .prayer-times-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .prayer-times-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .prayer-slot {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 0.76rem;
+    }
+
+    .prayer-slot.upcoming {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      font-weight: 700;
+    }
+
+    .prayer-slot span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    /* Panggung Karakter 2D */
+    .character-stage {
+      background: radial-gradient(circle at 22% 45%, #ccfbf1 0%, #f0fdfa 50%, #ffffff 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .character-stage.mode-masjid {
+      background: radial-gradient(circle at 22% 45%, #a7f3d0 0%, #ecfdf5 50%, #ffffff 100%);
+      border-color: #34d399;
+    }
+
+    .character-stage.mode-rumah {
+      background: radial-gradient(circle at 22% 45%, #fde68a 0%, #fffbeb 50%, #ffffff 100%);
+      border-color: #fbbf24;
+    }
+
+    .avatar-2d-box {
+      flex-shrink: 0;
+      width: 156px;
+      height: 176px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 72%, #dcfce7 100%);
+      border: 1.5px solid rgba(15, 118, 110, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-2d-svg {
+      width: 146px;
+      height: 166px;
+      animation: idleFloat2D 2.6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .avatar-2d-svg.celebrate {
+      animation: jumpCelebrate2D 0.65s ease infinite;
+    }
+
+    @keyframes idleFloat2D {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes jumpCelebrate2D {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    .character-dialog-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .char-controls-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .char-name-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .char-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .gender-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .gender-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .gender-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .customize-toggle-btn, .udzur-btn {
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .customize-toggle-btn:hover,
+    .customize-toggle-btn.open {
+      background: var(--primary);
+      color: white;
+    }
+
+    .udzur-btn.active {
+      background: #be185d;
+      border-color: #be185d;
+      color: white;
+    }
+
+    .coin-info-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-left: 1.5px solid;
+      border-bottom: 1.5px solid;
+      border-color: inherit;
+      transform: rotate(45deg);
+    }
+
+    .character-stage.mode-masjid .speech-bubble {
+      border-color: #10b981;
+      background: #f0fdf4;
+      color: #065f46;
+    }
+
+    .character-stage.mode-rumah .speech-bubble {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    /* Toko / Panel Penampilan Karakter */
+    .appearance-panel {
+      display: none;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .appearance-panel.show {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .appearance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .coin-wallet-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .character-stage {
+        flex-direction: column;
+        text-align: center;
+      }
+      .speech-bubble::before {
+        display: none;
+      }
+      .char-controls-top {
+        justify-content: center;
+      }
+      .custom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .custom-group label.group-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.18s;
+    }
+
+    .pill-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .pill-btn.locked {
+      opacity: 0.88;
+      border-style: dashed;
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .price-tag {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      display: inline-block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--primary-dark);
+    }
+
+    /* Sholat 5 Waktu */
+    .sholat-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .sholat-item.done {
+      border-color: var(--primary);
+      background-color: #f0fdfa;
+    }
+
+    .sholat-item.done-rumah {
+      border-color: var(--accent);
+      background-color: #fffbeb;
+    }
+
+    .sholat-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sholat-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .sholat-name input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .location-toggle {
+      display: flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .loc-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .loc-btn.active-masjid {
+      background: var(--primary);
+      color: white;
+    }
+
+    .loc-btn.active-rumah {
+      background: var(--accent);
+      color: white;
+    }
+
+    .rawatib-row {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .rawatib-row label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .rawatib-row input {
+      accent-color: var(--primary);
+    }
+
+    /* Tilawah & Khatam Progress */
+    .tilawah-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .khatam-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+
+    .khatam-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .khatam-bar-bg {
+      height: 8px;
+      background: #ccfbf1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .khatam-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .last-read-input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: white;
+    }
+
+    /* Tasbih Digital */
+    .tasbih-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .tasbih-tap-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .tasbih-reset-btn {
+      background: white;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .counter-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .counter-val {
+      font-weight: 700;
+      font-size: 1.1rem;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Amalan Sunnah & Kustom */
+    .amalan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .amalan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .amalan-item.checked {
+      background: #f0fdfa;
+      border-color: var(--primary);
+    }
+
+    .amalan-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .amalan-left input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+    }
+
+    .add-amalan-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .add-amalan-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .add-amalan-form button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Weekly Chart */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 120px;
+      padding-top: 20px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .chart-bar-wrap {
+      width: 100%;
+      max-width: 28px;
+      height: 80px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .chart-bar {
+      width: 100%;
+      background: var(--primary);
+      border-radius: 6px;
+      transition: height 0.3s ease;
+    }
+
+    .chart-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <h1>🕌 Mutaba'ah Yaumiyah 2D</h1>
+      <div class="header-badges">
+        <button type="button" class="sound-toggle" id="soundToggleBtn" onclick="toggleSound()">🔊 Suara Aktif</button>
+        <div class="coin-badge" id="coinBadge">🪙 0 Koin</div>
+        <div class="streak-badge" id="streakBadge">🔥 0 Hari</div>
+      </div>
+    </div>
+
+    <div class="date-nav">
+      <button onclick="changeDate(-1)" title="Hari Sebelumnya">◀</button>
+      <div class="date-display" id="currentDateText">Hari Ini</div>
+      <button onclick="changeDate(1)" title="Hari Berikutnya">▶</button>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span>Target Harian</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Jadwal Sholat Bandung & Sekitarnya -->
+  <section class="prayer-bar">
+    <div class="prayer-top">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong style="font-size:0.86rem; color:var(--primary-dark);">🕰️ Jadwal Sholat Bandung</strong>
+        <select class="area-select" id="bandungAreaSelect" onchange="changeBandungArea(this.value)">
+          <option value="0">Kota Bandung</option>
+          <option value="1">Kab. Bandung & Cimahi (+1m)</option>
+          <option value="2">Bandung Barat & Lembang (+2m)</option>
+        </select>
+      </div>
+      <div class="next-prayer-pill" id="nextPrayerCountdown">Menghitung waktu...</div>
+    </div>
+    <div class="prayer-times-grid" id="prayerTimesGrid"></div>
+  </section>
+
+  <!-- Panggung Karakter 2D -->
+  <section class="character-stage" id="characterStage">
+    <div class="avatar-2d-box" id="avatar2dBox">
+      <svg class="avatar-2d-svg" id="avatar2dSvg" viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="character-dialog-area">
+      <div class="char-controls-top">
+        <span class="char-name-tag" id="charNameTag">✨ Sahabat 2D (Laki-laki)</span>
+        <div class="char-actions-right">
+          <div class="gender-switch">
+            <button type="button" class="gender-btn active" id="btnCowo" onclick="setCharacterGender('cowo')">👦 Laki-laki</button>
+            <button type="button" class="gender-btn" id="btnCewe" onclick="setCharacterGender('cewe')">👧 Perempuan</button>
+          </div>
+          <button type="button" class="udzur-btn" id="udzurBtn" style="display:none;" onclick="toggleUdzurMode()">🌸 Udzur Syar'i</button>
+          <button type="button" class="customize-toggle-btn" id="customizeBtn" onclick="toggleAppearancePanel()">🪙 Toko Tampilan</button>
+        </div>
+      </div>
+
+      <div class="coin-info-strip">
+        <span>🪙 Koin Sholat: <strong id="coinStripVal">0</strong></span>
+        <span>Masjid: +25 🪙 • Rumah: +10 🪙 • Rawatib: +5 🪙</span>
+      </div>
+
+      <div class="speech-bubble" id="speechBubble">
+        Assalamu'alaikum! Yuk catat sholat 5 waktu di Bandung, kumpulkan koin sholat, lalu tukar dengan beragam tampilan keren!
+      </div>
+    </div>
+  </section>
+
+  <!-- Toko / Panel Ubah Penampilan Karakter 2D -->
+  <section class="appearance-panel" id="appearancePanel">
+    <div class="appearance-header">
+      <span>🛍️ Toko Penampilan Karakter 2D</span>
+      <span class="coin-wallet-pill" id="walletPill">🪙 Saldo: 0 Koin</span>
+    </div>
+
+    <div class="custom-grid">
+      <div class="custom-group">
+        <label class="group-label">Gaya Busana</label>
+        <div class="option-pills" id="outfitStylePills"></div>
+      </div>
+
+      <div class="custom-group">
+        <label class="group-label">Warna Kulit</label>
+        <div class="option-pills" id="skinColorPills"></div>
+      </div>
+
+      <div class="custom-group">
+        <label class="group-label">Warna Busana / Hijab</label>
+        <div class="option-pills" id="outfitColorPills"></div>
+      </div>
+
+      <div class="custom-group">
+        <label class="group-label">Warna Aksen & Peci</label>
+        <div class="option-pills" id="accentColorPills"></div>
+      </div>
+
+      <div class="custom-group" style="grid-column: 1 / -1;">
+        <label class="group-label">Aksesori Tambahan</label>
+        <div class="option-pills" id="accessoryPills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sholat Wajib 5 Waktu -->
+  <section class="card">
+    <div class="card-title">
+      <span>Sholat Wajib 5 Waktu</span>
+      <small id="masjidCounter" style="font-weight:600; color:var(--primary);">0/5 di Masjid</small>
+    </div>
+    <div id="sholatContainer"></div>
+  </section>
+
+  <!-- Tilawah, Khatam 30 Juz, Tasbih & Amalan Sunnah -->
+  <section class="card">
+    <div class="card-title">
+      <span>Tilawah, Dzikir & Amalan Sunnah</span>
+    </div>
+
+    <div class="tilawah-box">
+      <div>
+        <strong>📖 Tilawah Al-Qur'an</strong>
+        <div style="font-size:0.8rem; color:var(--muted);">Jumlah halaman hari ini</div>
+      </div>
+      <div class="counter-controls">
+        <button class="counter-btn" onclick="updateTilawah(-1)">-</button>
+        <span class="counter-val" id="tilawahCount">0</span>
+        <button class="counter-btn" onclick="updateTilawah(1)">+</button>
+      </div>
+    </div>
+
+    <div class="khatam-box">
+      <div class="khatam-top">
+        <span id="khatamLabel">🎯 Progres Khatam (604 Hal): 0 / 604 (0%)</span>
+      </div>
+      <div class="khatam-bar-bg">
+        <div class="khatam-bar-fill" id="khatamBar"></div>
+      </div>
+      <input type="text" class="last-read-input" id="lastReadInput" placeholder="Catatan terakhir baca (misal: QS. Al-Kahfi ayat 45)..." onchange="updateLastRead(this.value)" />
+    </div>
+
+    <div class="tasbih-box">
+      <div>
+        <strong>📿 Tasbih Dzikir Harian</strong>
+        <div style="font-size:0.78rem; color:#92400e;">Target putaran dzikir / istighfar (33 & 100)</div>
+      </div>
+      <div class="counter-controls">
+        <span class="counter-val" id="tasbihCount" style="color:#b45309;">0</span>
+        <button type="button" class="tasbih-tap-btn" onclick="tapTasbih()">+ Dzikir</button>
+        <button type="button" class="tasbih-reset-btn" onclick="resetTasbih()">Reset</button>
+      </div>
+    </div>
+
+    <div class="amalan-list" id="amalanContainer"></div>
+
+    <form class="add-amalan-form" onsubmit="addCustomAmalan(event)">
+      <input type="text" id="newAmalanInput" placeholder="Tambah amalan (misal: Sedekah Subuh)..." required />
+      <button type="submit">+ Tambah</button>
+    </form>
+  </section>
+
+  <!-- Statistik 7 Hari Terakhir -->
+  <section class="card">
+    <div class="card-title">
+      <span>Statistik 7 Hari Terakhir</span>
+    </div>
+    <div class="chart-grid" id="weeklyChart"></div>
+    <div class="summary-stats">
+      <div class="stat-box">
+        <span>Sholat Wajib</span>
+        <strong id="statSholat">0/5</strong>
+      </div>
+      <div class="stat-box">
+        <span>Di Masjid</span>
+        <strong id="statMasjid">0/5</strong>
+      </div>
+      <div class="stat-box">
+        <span>Amalan Sunnah</span>
+        <strong id="statSunnah">0</strong>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Jadwal Sholat Bandung & Sekitarnya (10 Desember 2026)
+  const SHOLAT_LIST = [
+    { id: 'subuh', name: 'Subuh', baseTime: '04:04', qabliyah: true, badiyah: false },
+    { id: 'dzuhur', name: 'Dzuhur', baseTime: '11:46', qabliyah: true, badiyah: true },
+    { id: 'ashar', name: 'Ashar', baseTime: '15:11', qabliyah: false, badiyah: false },
+    { id: 'maghrib', name: 'Maghrib', baseTime: '18:05', qabliyah: false, badiyah: true },
+    { id: 'isya', name: 'Isya', baseTime: '19:16', qabliyah: false, badiyah: true }
+  ];
+
+  const DEFAULT_AMALAN = [
+    { id: 'dhuha', name: 'Sholat Dhuha' },
+    { id: 'tahajud', name: 'Sholat Tahajud / Witir' },
+    { id: 'dzikir_pagi', name: 'Dzikir Pagi & Petang' },
+    { id: 'sedekah', name: 'Sedekah Harian' },
+    { id: 'istighfar', name: 'Istighfar 100x' }
+  ];
+
+  // Katalog Penampilan & Harga Koin
+  const OUTFIT_STYLES = [
+    { id: 'standar', labelCowo: 'Baju Koko', labelCewe: "Hijab Syar'i", price: 0 },
+    { id: 'jubah', labelCowo: 'Jubah Panjang', labelCewe: 'Gamis Modern', price: 35 },
+    { id: 'vest', labelCowo: 'Koko + Rompi', labelCewe: 'Cardigan & Khimar', price: 60 }
+  ];
+
+  const SKIN_OPTIONS = [
+    { id: 'cerah', label: 'Cerah', hex: '#fad2b4', price: 0 },
+    { id: 'sawo', label: 'Sawo Matang', hex: '#d49a6a', price: 0 },
+    { id: 'gelap', label: 'Gelap Hangat', hex: '#8d5524', price: 0 },
+    { id: 'zaitun', label: 'Kuning Langsat', hex: '#f3c69f', price: 20 }
+  ];
+
+  const OUTFIT_COLORS = [
+    { id: 'teal', label: 'Hijau Zamrud', hex: '#0f766e', subHex: '#14b8a6', price: 0 },
+    { id: 'navy', label: 'Biru Navy', hex: '#1e3a8a', subHex: '#3b82f6', price: 25 },
+    { id: 'maroon', label: 'Maroon', hex: '#881337', subHex: '#e11d48', price: 25 },
+    { id: 'olive', label: 'Zaitun', hex: '#3f6212', subHex: '#65a30d', price: 30 },
+    { id: 'purple', label: 'Ungu Plum', hex: '#581c87', subHex: '#9333ea', price: 40 },
+    { id: 'slate', label: 'Abu Gelap', hex: '#1e293b', subHex: '#475569', price: 30 }
+  ];
+
+  const ACCENT_COLORS = [
+    { id: 'gold', label: 'Emas', hex: '#fbbf24', price: 0 },
+    { id: 'silver', label: 'Perak', hex: '#cbd5e1', price: 15 },
+    { id: 'emerald', label: 'Hijau Terang', hex: '#34d399', price: 20 },
+    { id: 'coral', label: 'Koral', hex: '#fb7185', price: 25 },
+    { id: 'white', label: 'Putih', hex: '#ffffff', price: 15 }
+  ];
+
+  const ACCESSORY_OPTIONS = [
+    { id: 'none', label: 'Polos', price: 0 },
+    { id: 'glasses', label: '👓 Kacamata', price: 30 },
+    { id: 'sorban_bros', label: '🧣 Sorban / Bros Mewah', price: 45 },
+    { id: 'tasbih_badge', label: '📿 Kalung Tasbih', price: 50 }
+  ];
+
+  const DEFAULT_APPEARANCE = {
+    outfitStyle: 'standar',
+    skinId: 'cerah',
+    outfitColorId: 'teal',
+    accentId: 'gold',
+    accessoryId: 'none'
+  };
+
+  let selectedDate = new Date();
+  let bandungOffsetMin = Number(localStorage.getItem('mutabaah_bandung_offset') || '0');
+  let soundEnabled = JSON.parse(localStorage.getItem('mutabaah_sound') ?? 'true');
+  let charGender = localStorage.getItem('mutabaah_char_gender') || 'cowo';
+  let udzurMode = JSON.parse(localStorage.getItem('mutabaah_udzur_mode') ?? 'false');
+  let charAppearance = JSON.parse(localStorage.getItem('mutabaah_char_appearance') || 'null') || { ...DEFAULT_APPEARANCE };
+  let unlockedItems = JSON.parse(localStorage.getItem('mutabaah_unlocked_items') || 'null') || [
+    'style_standar', 'skin_cerah', 'skin_sawo', 'skin_gelap', 'color_teal', 'accent_gold', 'acc_none'
+  ];
+  let spentCoins = Number(localStorage.getItem('mutabaah_spent_coins') || '0');
+
+  let charMood = 'neutral';
+  let celebrateUntil = 0;
+
+  // =========================================================
+  // SISTEM KOIN DARI HASIL SHOLAT
+  // =========================================================
+  function getEarnedSholatCoins() {
+    const allData = JSON.parse(localStorage.getItem('mutabaah_records') || '{}');
+    let coins = 0;
+    Object.values(allData).forEach(day => {
+      if (!day.sholat) return;
+      Object.values(day.sholat).forEach(s => {
+        if (s.done) {
+          coins += (s.location === 'masjid' ? 25 : 10);
+        }
+        if (s.qabliyah) coins += 5;
+        if (s.badiyah) coins += 5;
+      });
+    });
+    return coins;
+  }
+
+  function getAvailableCoins() {
+    return Math.max(0, getEarnedSholatCoins() - spentCoins);
+  }
+
+  function isUnlocked(key) {
+    return unlockedItems.includes(key);
+  }
+
+  function selectOrBuyItem(unlockKey, price, applyFn, labelName) {
+    if (isUnlocked(unlockKey)) {
+      applyFn();
+      saveAppearanceOnly();
+      triggerCharacterSpeech(`Penampilan diubah menjadi ${labelName}!`, 'neutral', 2400);
+      return;
+    }
+
+    const available = getAvailableCoins();
+    if (available < price) {
+      triggerCharacterSpeech(
+        `Koin sholat belum cukup untuk "${labelName}" (butuh ${price} 🪙, punya ${available} 🪙). Yuk catat sholat wajib atau berjamaah di masjid!`,
+        'rumah',
+        4200
+      );
+      return;
+    }
+
+    spentCoins += price;
+    unlockedItems.push(unlockKey);
+    localStorage.setItem('mutabaah_spent_coins', String(spentCoins));
+    localStorage.setItem('mutabaah_unlocked_items', JSON.stringify(unlockedItems));
+
+    applyFn();
+    saveAppearanceOnly();
+    playNotes([
+      { freq: 587.33, duration: 0.12, delay: 0, type: 'triangle', gainVal: 0.25 },
+      { freq: 880.00, duration: 0.25, delay: 0.11, type: 'sine', gainVal: 0.3 }
+    ]);
+    triggerCharacterSpeech(`🎉 Berhasil membuka & memakai "${labelName}" (-${price} 🪙)!`, 'masjid', 3600);
+  }
+
+  function saveAppearanceOnly() {
+    localStorage.setItem('mutabaah_char_appearance', JSON.stringify(charAppearance));
+    renderAvatar2D();
+    renderAppearanceControls();
+    renderCoinsUI();
+  }
+
+  function renderCoinsUI() {
+    const coins = getAvailableCoins();
+    document.getElementById('coinBadge').textContent = `🪙 ${coins} Koin`;
+    document.getElementById('coinStripVal').textContent = `${coins} Koin`;
+    const walletPill = document.getElementById('walletPill');
+    if (walletPill) walletPill.textContent = `🪙 Saldo: ${coins} Koin`;
+  }
+
+  // =========================================================
+  // KARAKTER 2 DIMENSI (2D SVG)
+  // =========================================================
+  function renderAvatar2D() {
+    const svg = document.getElementById('avatar2dSvg');
+    if (!svg) return;
+
+    const skin = SKIN_OPTIONS.find(s => s.id === charAppearance.skinId) || SKIN_OPTIONS[0];
+    const outfit = OUTFIT_COLORS.find(o => o.id === charAppearance.outfitColorId) || OUTFIT_COLORS[0];
+    const accent = ACCENT_COLORS.find(a => a.id === charAppearance.accentId) || ACCENT_COLORS[0];
+    const acc = charAppearance.accessoryId || 'none';
+    const isJubah = charAppearance.outfitStyle === 'jubah';
+    const isVest = charAppearance.outfitStyle === 'vest';
+    const isCelebrating = performance.now() < celebrateUntil;
+
+    svg.classList.toggle('celebrate', isCelebrating);
+
+    const mouthPath = charMood === 'rumah'
+      ? `<path d="M 68 88 Q 80 82 92 88" stroke="#9f1239" stroke-width="3" fill="none" stroke-linecap="round"/>`
+      : `<path d="M 68 85 Q 80 95 92 85" stroke="#9f1239" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+    const eyeMarkup = charMood === 'masjid'
+      ? `
+        <path d="M 62 72 Q 67 67 72 72" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M 88 72 Q 93 67 98 72" stroke="#1e293b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      `
+      : `
+        <circle cx="67" cy="72" r="4.5" fill="#1e293b"/>
+        <circle cx="93" cy="72" r="4.5" fill="#1e293b"/>
+        <circle cx="68.5" cy="70.5" r="1.5" fill="#ffffff"/>
+        <circle cx="94.5" cy="70.5" r="1.5" fill="#ffffff"/>
+      `;
+
+    const bodyBottomY = isJubah ? 168 : 156;
+    const bodyWidthHalf = isJubah ? 34 : 29;
+
+    let bodyMarkup = '';
+    if (charGender === 'cowo') {
+      bodyMarkup = `
+        <!-- Kaki 2D -->
+        <rect x="63" y="148" width="12" height="22" rx="5" fill="#1e293b"/>
+        <rect x="85" y="148" width="12" height="22" rx="5" fill="#1e293b"/>
+        <!-- Badan Baju -->
+        <path d="M ${80 - 22} 106 L ${80 + 22} 106 L ${80 + bodyWidthHalf} ${bodyBottomY} L ${80 - bodyWidthHalf} ${bodyBottomY} Z" fill="${outfit.hex}" stroke="#0f172a" stroke-width="2"/>
+        <!-- Kerah -->
+        <path d="M 71 106 L 80 116 L 89 106" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+        <!-- Garis Kancing / Aksen -->
+        <line x1="80" y1="116" x2="80" y2="146" stroke="${accent.hex}" stroke-width="2.5"/>
+        ${isVest ? `<path d="M 58 106 L 72 106 L 72 152 L 52 152 Z" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/><path d="M 102 106 L 88 106 L 88 152 L 108 152 Z" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/>` : ''}
+        <!-- Lengan & Tangan -->
+        <rect x="36" y="108" width="22" height="11" rx="5" transform="rotate(-18 36 108)" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="35" cy="116" r="6" fill="${skin.hex}" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="102" y="102" width="22" height="11" rx="5" transform="rotate(18 102 102)" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="125" cy="116" r="6" fill="${skin.hex}" stroke="#0f172a" stroke-width="1.8"/>
+      `;
+    } else {
+      bodyMarkup = `
+        <!-- Gamis / Hijab Drape 2D -->
+        <path d="M ${80 - 23} 104 L ${80 + 23} 104 L ${80 + 38} ${bodyBottomY} L ${80 - 38} ${bodyBottomY} Z" fill="${outfit.hex}" stroke="#0f172a" stroke-width="2"/>
+        ${isVest ? `<path d="M 57 104 L 71 104 L 68 164 L 44 164 Z" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/><path d="M 103 104 L 89 104 L 92 164 L 116 164 Z" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/>` : ''}
+        <!-- Lengan & Tangan -->
+        <rect x="37" y="107" width="21" height="10" rx="5" transform="rotate(-16 37 107)" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="36" cy="115" r="5.5" fill="${skin.hex}" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="102" y="101" width="21" height="10" rx="5" transform="rotate(16 102 101)" fill="${outfit.subHex}" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="124" cy="115" r="5.5" fill="${skin.hex}" stroke="#0f172a" stroke-width="1.8"/>
+      `;
+    }
+
+    let headMarkup = '';
+    if (charGender === 'cowo') {
+      headMarkup = `
+        <!-- Leher & Kepala -->
+        <rect x="74" y="94" width="12" height="12" fill="${skin.hex}"/>
+        <circle cx="80" cy="73" r="24" fill="${skin.hex}" stroke="#0f172a" stroke-width="2"/>
+        <!-- Rambut & Peci -->
+        <path d="M 56 68 Q 60 47 80 47 Q 100 47 104 68 Q 92 58 80 58 Q 68 58 56 68 Z" fill="#1e293b"/>
+        <rect x="61" y="37" width="38" height="15" rx="5" fill="${isJubah ? outfit.hex : '#1e293b'}" stroke="#0f172a" stroke-width="2"/>
+        <rect x="61" y="49" width="38" height="3.5" fill="${accent.hex}"/>
+        ${acc === 'sorban_bros' ? `<path d="M 59 50 Q 80 57 101 50 L 106 60 Q 80 65 54 60 Z" fill="${accent.hex}" stroke="#0f172a" stroke-width="1.6"/>` : ''}
+      `;
+    } else {
+      headMarkup = `
+        <!-- Hijab Belakang & Badan Atas -->
+        <path d="M 52 72 Q 52 40 80 40 Q 108 40 108 72 L 114 128 L 46 128 Z" fill="${outfit.hex}" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="80" cy="74" r="21" fill="${skin.hex}" stroke="#0f172a" stroke-width="2"/>
+        <!-- Ciput & Hijab Depan -->
+        <path d="M 59 69 Q 80 54 101 69 Q 96 50 80 50 Q 64 50 59 69 Z" fill="${outfit.subHex}"/>
+        <circle cx="80" cy="108" r="4.5" fill="${accent.hex}" stroke="#0f172a" stroke-width="1.5"/>
+        ${acc === 'sorban_bros' ? `<circle cx="80" cy="108" r="7.5" fill="${accent.hex}" stroke="#0f172a" stroke-width="1.8"/>` : ''}
+      `;
+    }
+
+    const extraAccMarkup = `
+      ${acc === 'glasses' ? `
+        <rect x="59" y="66" width="16" height="11" rx="3" fill="rgba(255,255,255,0.25)" stroke="#0f172a" stroke-width="2"/>
+        <rect x="85" y="66" width="16" height="11" rx="3" fill="rgba(255,255,255,0.25)" stroke="#0f172a" stroke-width="2"/>
+        <line x1="75" y1="71" x2="85" y2="71" stroke="#0f172a" stroke-width="2"/>
+      ` : ''}
+      ${acc === 'tasbih_badge' ? `
+        <circle cx="66" cy="128" r="3" fill="#d97706"/>
+        <circle cx="71" cy="133" r="3" fill="#d97706"/>
+        <circle cx="77" cy="136" r="3" fill="#d97706"/>
+        <circle cx="83" cy="136" r="3" fill="#d97706"/>
+        <circle cx="89" cy="133" r="3" fill="#d97706"/>
+      ` : ''}
+      <!-- Buku / Mushaf Kecil di Samping -->
+      <rect x="114" y="114" width="22" height="27" rx="3" fill="#065f46" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="118" y1="114" x2="118" y2="141" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="126" cy="127" r="4" fill="#fbbf24"/>
+    `;
+
+    svg.innerHTML = `
+      <ellipse cx="80" cy="171" rx="42" ry="6" fill="rgba(15, 118, 110, 0.16)"/>
+      ${bodyMarkup}
+      ${headMarkup}
+      ${eyeMarkup}
+      ${mouthPath}
+      ${extraAccMarkup}
+    `;
+  }
+
+  // =========================================================
+  // JADWAL SHOLAT BANDUNG & SEKITARNYA
+  // =========================================================
+  function addMinutesToTime(timeStr, offsetMin) {
+    const [h, m] = timeStr.split(':').map(Number);
+    const total = (h * 60 + m + offsetMin + 1440) % 1440;
+    const nh = String(Math.floor(total / 60)).padStart(2, '0');
+    const nm = String(total % 60).padStart(2, '0');
+    return `${nh}:${nm}`;
+  }
+
+  function getBandungPrayerTimes() {
+    return SHOLAT_LIST.map(p => ({
+      ...p,
+      time: addMinutesToTime(p.baseTime, bandungOffsetMin)
+    }));
+  }
+
+  function changeBandungArea(val) {
+    bandungOffsetMin = Number(val);
+    localStorage.setItem('mutabaah_bandung_offset', String(bandungOffsetMin));
+    render();
+  }
+
+  function renderPrayerSchedule() {
+    const grid = document.getElementById('prayerTimesGrid');
+    const countdownEl = document.getElementById('nextPrayerCountdown');
+    const selectEl = document.getElementById('bandungAreaSelect');
+    if (selectEl) selectEl.value = String(bandungOffsetMin);
+    if (!grid || !countdownEl) return;
+
+    const times = getBandungPrayerTimes();
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+    let nextIndex = times.findIndex(p => {
+      const [h, m] = p.time.split(':').map(Number);
+      return (h * 60 + m) > nowMinutes;
+    });
+    if (nextIndex === -1) nextIndex = 0;
+
+    const nextPrayer = times[nextIndex];
+    const [nh, nm] = nextPrayer.time.split(':').map(Number);
+    let diffMins = (nh * 60 + nm) - nowMinutes;
+    if (diffMins < 0) diffMins += 24 * 60;
+
+    const hrs = Math.floor(diffMins / 60);
+    const mins = diffMins % 60;
+    countdownEl.textContent = `Menuju ${nextPrayer.name} (${nextPrayer.time} WIB) • ${hrs > 0 ? hrs + 'j ' : ''}${mins}m lagi`;
+
+    grid.innerHTML = times.map((p, idx) => `
+      <div class="prayer-slot ${idx === nextIndex ? 'upcoming' : ''}">
+        <span>${p.name}</span>
+        <strong>${p.time}</strong>
+      </div>
+    `).join('');
+  }
+
+  // =========================================================
+  // TOKO TAMPILAN & KONTROL KARAKTER 2D
+  // =========================================================
+  function toggleAppearancePanel() {
+    const panel = document.getElementById('appearancePanel');
+    const btn = document.getElementById('customizeBtn');
+    const isOpen = panel.classList.toggle('show');
+    btn.classList.toggle('open', isOpen);
+    if (isOpen) renderAppearanceControls();
+  }
+
+  function renderAppearanceControls() {
+    renderCoinsUI();
+
+    const stylePills = document.getElementById('outfitStylePills');
+    stylePills.innerHTML = OUTFIT_STYLES.map(st => {
+      const label = charGender === 'cowo' ? st.labelCowo : st.labelCewe;
+      const key = `style_${st.id}`;
+      const unlocked = isUnlocked(key);
+      const active = charAppearance.outfitStyle === st.id;
+      return `
+        <button type="button" class="pill-btn ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}"
+          onclick="selectOrBuyItem('${key}', ${st.price}, () => { charAppearance.outfitStyle = '${st.id}'; }, '${label}')">
+          ${label} ${!unlocked ? `<span class="price-tag">${st.price} 🪙</span>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    const skinPills = document.getElementById('skinColorPills');
+    skinPills.innerHTML = SKIN_OPTIONS.map(s => {
+      const key = `skin_${s.id}`;
+      const unlocked = isUnlocked(key);
+      const active = charAppearance.skinId === s.id;
+      return `
+        <button type="button" class="pill-btn ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}"
+          onclick="selectOrBuyItem('${key}', ${s.price}, () => { charAppearance.skinId = '${s.id}'; }, 'Kulit ${s.label}')">
+          <span class="swatch-dot" style="background:${s.hex};"></span>${s.label}
+          ${!unlocked ? `<span class="price-tag">${s.price} 🪙</span>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    const outfitPills = document.getElementById('outfitColorPills');
+    outfitPills.innerHTML = OUTFIT_COLORS.map(o => {
+      const key = `color_${o.id}`;
+      const unlocked = isUnlocked(key);
+      const active = charAppearance.outfitColorId === o.id;
+      return `
+        <button type="button" class="pill-btn ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}"
+          onclick="selectOrBuyItem('${key}', ${o.price}, () => { charAppearance.outfitColorId = '${o.id}'; }, 'Warna ${o.label}')">
+          <span class="swatch-dot" style="background:${o.hex};"></span>${o.label}
+          ${!unlocked ? `<span class="price-tag">${o.price} 🪙</span>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    const accentPills = document.getElementById('accentColorPills');
+    accentPills.innerHTML = ACCENT_COLORS.map(a => {
+      const key = `accent_${a.id}`;
+      const unlocked = isUnlocked(key);
+      const active = charAppearance.accentId === a.id;
+      return `
+        <button type="button" class="pill-btn ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}"
+          onclick="selectOrBuyItem('${key}', ${a.price}, () => { charAppearance.accentId = '${a.id}'; }, 'Aksen ${a.label}')">
+          <span class="swatch-dot" style="background:${a.hex};"></span>${a.label}
+          ${!unlocked ? `<span class="price-tag">${a.price} 🪙</span>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    const accPills = document.getElementById('accessoryPills');
+    accPills.innerHTML = ACCESSORY_OPTIONS.map(ac => {
+      const key = `acc_${ac.id}`;
+      const unlocked = isUnlocked(key);
+      const active = charAppearance.accessoryId === ac.id;
+      return `
+        <button type="button" class="pill-btn ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}"
+          onclick="selectOrBuyItem('${key}', ${ac.price}, () => { charAppearance.accessoryId = '${ac.id}'; }, '${ac.label}')">
+          ${ac.label} ${!unlocked ? `<span class="price-tag">${ac.price} 🪙</span>` : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function toggleUdzurMode() {
+    udzurMode = !udzurMode;
+    localStorage.setItem('mutabaah_udzur_mode', JSON.stringify(udzurMode));
+    render();
+    const msg = udzurMode
+      ? "Mode Udzur Syar'i aktif 🌸. Streak tetap terjaga, yuk perbanyak dzikir, sedekah, dan menyimak murottal!"
+      : "Mode Udzur Syar'i dinonaktifkan. Semangat kembali menunaikan sholat 5 waktu ya Ukhti!";
+    triggerCharacterSpeech(msg, 'neutral', 4200);
+    speakIndonesian(msg);
+  }
+
+  function updateCharacterStageUI() {
+    const stage = document.getElementById('characterStage');
+    const nameTag = document.getElementById('charNameTag');
+    const btnCowo = document.getElementById('btnCowo');
+    const btnCewe = document.getElementById('btnCewe');
+    const udzurBtn = document.getElementById('udzurBtn');
+
+    if (charGender === 'cowo') {
+      nameTag.textContent = "✨ Sahabat 2D (Laki-laki)";
+      btnCowo.classList.add('active');
+      btnCewe.classList.remove('active');
+      udzurBtn.style.display = 'none';
+    } else {
+      nameTag.textContent = udzurMode ? "🌸 Sahabat 2D (Mode Udzur)" : "✨ Sahabat 2D (Perempuan)";
+      btnCewe.classList.add('active');
+      btnCowo.classList.remove('active');
+      udzurBtn.style.display = 'inline-block';
+      udzurBtn.classList.toggle('active', udzurMode);
+      udzurBtn.textContent = udzurMode ? '🌸 Udzur Aktif' : "🌸 Udzur Syar'i";
+    }
+
+    stage.classList.remove('mode-masjid', 'mode-rumah');
+    if (charMood === 'masjid') stage.classList.add('mode-masjid');
+    if (charMood === 'rumah') stage.classList.add('mode-rumah');
+  }
+
+  function setCharacterGender(gender) {
+    charGender = gender;
+    if (gender === 'cowo') udzurMode = false;
+    localStorage.setItem('mutabaah_char_gender', gender);
+    localStorage.setItem('mutabaah_udzur_mode', JSON.stringify(udzurMode));
+    renderAvatar2D();
+    updateCharacterStageUI();
+    renderAppearanceControls();
+
+    const sapaan = gender === 'cowo'
+      ? "Assalamu'alaikum Akhi! Kumpulkan koin sholat lalu tukar dengan penampilan 2D favoritmu!"
+      : "Assalamu'alaikum Ukhti! Kumpulkan koin sholat lalu tukar dengan busana dan aksesori 2D favoritmu!";
+    triggerCharacterSpeech(sapaan, 'neutral', 3600);
+    speakIndonesian(sapaan);
+  }
+
+  function triggerCharacterSpeech(text, mood, fallbackDurationMs = 4200) {
+    const bubble = document.getElementById('speechBubble');
+    charMood = mood;
+    updateCharacterStageUI();
+    renderAvatar2D();
+    bubble.textContent = text;
+
+    setTimeout(() => {
+      if (performance.now() >= celebrateUntil) {
+        charMood = 'neutral';
+        updateCharacterStageUI();
+        renderAvatar2D();
+      }
+    }, fallbackDurationMs);
+  }
+
+  // ==========================================
+  // SOUNDBOARD ENGINE (Web Audio API + TTS)
+  // ==========================================
+  let audioCtx = null;
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playNotes(notes) {
+    if (!soundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      let now = ctx.currentTime;
+      notes.forEach(({ freq, duration, delay, type = 'triangle', gainVal = 0.25 }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + delay);
+        gain.gain.setValueAtTime(0.001, now + delay);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + duration + 0.02);
+      });
+    } catch (e) {
+      console.warn('Audio tidak didukung:', e);
+    }
+  }
+
+  function speakIndonesian(text) {
+    if (!soundEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'id-ID';
+    utterance.rate = 1.05;
+    utterance.pitch = charGender === 'cewe' ? 1.25 : 0.95;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function playMasjidSoundboard(sholatName) {
+    playNotes([
+      { freq: 523.25, duration: 0.16, delay: 0.00, type: 'triangle', gainVal: 0.28 },
+      { freq: 659.25, duration: 0.16, delay: 0.12, type: 'triangle', gainVal: 0.28 },
+      { freq: 783.99, duration: 0.18, delay: 0.24, type: 'triangle', gainVal: 0.30 },
+      { freq: 1046.50, duration: 0.45, delay: 0.36, type: 'sine', gainVal: 0.35 }
+    ]);
+    const pesan = `MasyaAllah, sholat ${sholatName} di masjid! Kamu dapat +25 koin sholat.`;
+    triggerCharacterSpeech(`🕌 ${pesan}`, 'masjid', 4500);
+    setTimeout(() => speakIndonesian(pesan), 280);
+  }
+
+  function playHarusMasjidSoundboard(sholatName) {
+    playNotes([
+      { freq: 329.63, duration: 0.22, delay: 0.00, type: 'sine', gainVal: 0.25 },
+      { freq: 261.63, duration: 0.28, delay: 0.20, type: 'sine', gainVal: 0.25 },
+      { freq: 293.66, duration: 0.35, delay: 0.44, type: 'triangle', gainVal: 0.22 }
+    ]);
+    const pesan = `Sholat ${sholatName} tercatat (+10 koin). Yuk usahakan berjamaah di masjid ya!`;
+    triggerCharacterSpeech(`📢 ${pesan}`, 'rumah', 4500);
+    setTimeout(() => speakIndonesian(pesan), 300);
+  }
+
+  function playTilawahSoundboard(pagesCount) {
+    playNotes([
+      { freq: 587.33, duration: 0.14, delay: 0.00, type: 'sine', gainVal: 0.24 },
+      { freq: 739.99, duration: 0.14, delay: 0.11, type: 'sine', gainVal: 0.24 },
+      { freq: 880.00, duration: 0.32, delay: 0.22, type: 'triangle', gainVal: 0.28 }
+    ]);
+    const pesan = `Alhamdulillah, tilawah hari ini ${pagesCount} halaman. Semoga menjadi syafaat!`;
+    triggerCharacterSpeech(`📖 ${pesan}`, 'masjid', 4200);
+    setTimeout(() => speakIndonesian(pesan), 260);
+  }
+
+  function playAmalanSunnahSoundboard(amalanName) {
+    playNotes([
+      { freq: 659.25, duration: 0.13, delay: 0.00, type: 'triangle', gainVal: 0.24 },
+      { freq: 783.99, duration: 0.14, delay: 0.10, type: 'triangle', gainVal: 0.25 },
+      { freq: 987.77, duration: 0.30, delay: 0.20, type: 'sine', gainVal: 0.28 }
+    ]);
+    const pesan = `Barakallah fiik! ${amalanName} tercatat.`;
+    triggerCharacterSpeech(`🌟 ${pesan}`, 'masjid', 3800);
+    setTimeout(() => speakIndonesian(pesan), 240);
+  }
+
+  function playTasbihMilestoneSoundboard(count) {
+    playNotes([
+      { freq: 523.25, duration: 0.12, delay: 0, type: 'sine', gainVal: 0.25 },
+      { freq: 783.99, duration: 0.14, delay: 0.1, type: 'sine', gainVal: 0.25 },
+      { freq: 1046.50, duration: 0.32, delay: 0.2, type: 'triangle', gainVal: 0.28 }
+    ]);
+    const pesan = `MasyaAllah, dzikir sudah mencapai ${count} hitungan!`;
+    triggerCharacterSpeech(`📿 ${pesan}`, 'masjid', 3600);
+  }
+
+  function playFullTargetCelebration() {
+    celebrateUntil = performance.now() + 4500;
+    playNotes([
+      { freq: 523.25, duration: 0.14, delay: 0.00, type: 'triangle', gainVal: 0.3 },
+      { freq: 659.25, duration: 0.14, delay: 0.12, type: 'triangle', gainVal: 0.3 },
+      { freq: 783.99, duration: 0.14, delay: 0.24, type: 'triangle', gainVal: 0.3 },
+      { freq: 1046.50, duration: 0.5, delay: 0.36, type: 'sine', gainVal: 0.36 }
+    ]);
+    const pesan = "Luar biasa! Target harian 100% tercapai! Koin sholatmu juga makin banyak!";
+    triggerCharacterSpeech(`🏆 ${pesan}`, 'masjid', 4800);
+    setTimeout(() => speakIndonesian(pesan), 320);
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem('mutabaah_sound', JSON.stringify(soundEnabled));
+    updateSoundBtnUI();
+    if (soundEnabled) {
+      playNotes([{ freq: 659.25, duration: 0.15, delay: 0, type: 'sine', gainVal: 0.2 }]);
+    } else if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function updateSoundBtnUI() {
+    const btn = document.getElementById('soundToggleBtn');
+    btn.textContent = soundEnabled ? '🔊 Suara Aktif' : '🔇 Bisu';
+  }
+
+  // ==========================================
+  // DATA & LOGIKA APLIKASI
+  // ==========================================
+  function formatDateKey(date) {
+    return date.toISOString().split('T')[0];
+  }
+
+  function formatReadableDate(date) {
+    const todayKey = formatDateKey(new Date());
+    const targetKey = formatDateKey(date);
+    const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    const formatted = date.toLocaleDateString('id-ID', options);
+    return targetKey === todayKey ? `Hari Ini • ${formatted}` : formatted;
+  }
+
+  function getCustomAmalanList() {
+    const saved = localStorage.getItem('mutabaah_custom_list');
+    return saved ? JSON.parse(saved) : DEFAULT_AMALAN;
+  }
+
+  function saveCustomAmalanList(list) {
+    localStorage.setItem('mutabaah_custom_list', JSON.stringify(list));
+  }
+
+  function getDayData(dateKey) {
+    const allData = JSON.parse(localStorage.getItem('mutabaah_records') || '{}');
+    if (!allData[dateKey]) {
+      const sholatInit = {};
+      SHOLAT_LIST.forEach(s => {
+        sholatInit[s.id] = { done: false, location: 'masjid', qabliyah: false, badiyah: false };
+      });
+      allData[dateKey] = {
+        sholat: sholatInit,
+        tilawah: 0,
+        tasbih: 0,
+        amalan: {}
+      };
+    }
+    return allData[dateKey];
+  }
+
+  function saveDayData(dateKey, data, prevScore = 0) {
+    const allData = JSON.parse(localStorage.getItem('mutabaah_records') || '{}');
+    allData[dateKey] = data;
+    localStorage.setItem('mutabaah_records', JSON.stringify(allData));
+    render();
+
+    const newScore = calculateDayScore(data, getCustomAmalanList());
+    if (prevScore < 100 && newScore === 100) {
+      playFullTargetCelebration();
+    }
+  }
+
+  function getTotalKhatamPages() {
+    const allData = JSON.parse(localStorage.getItem('mutabaah_records') || '{}');
+    return Object.values(allData).reduce((sum, d) => sum + (d.tilawah || 0), 0);
+  }
+
+  function changeDate(days) {
+    selectedDate.setDate(selectedDate.getDate() + days);
+    render();
+  }
+
+  function toggleSholatDone(id) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const prevScore = calculateDayScore(data, getCustomAmalanList());
+    const sholatObj = SHOLAT_LIST.find(s => s.id === id);
+
+    data.sholat[id].done = !data.sholat[id].done;
+    saveDayData(key, data, prevScore);
+
+    if (data.sholat[id].done) {
+      if (data.sholat[id].location === 'masjid') {
+        playMasjidSoundboard(sholatObj.name);
+      } else {
+        playHarusMasjidSoundboard(sholatObj.name);
+      }
+    }
+  }
+
+  function setSholatLocation(id, loc) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const prevScore = calculateDayScore(data, getCustomAmalanList());
+    const sholatObj = SHOLAT_LIST.find(s => s.id === id);
+
+    data.sholat[id].location = loc;
+    data.sholat[id].done = true;
+    saveDayData(key, data, prevScore);
+
+    if (loc === 'masjid') {
+      playMasjidSoundboard(sholatObj.name);
+    } else {
+      playHarusMasjidSoundboard(sholatObj.name);
+    }
+  }
+
+  function toggleRawatib(id, type) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const prevScore = calculateDayScore(data, getCustomAmalanList());
+    const sholatObj = SHOLAT_LIST.find(s => s.id === id);
+    data.sholat[id][type] = !data.sholat[id][type];
+    saveDayData(key, data, prevScore);
+
+    if (data.sholat[id][type]) {
+      const label = type === 'qabliyah' ? `Sunnah Qabliyah ${sholatObj.name} (+5 Koin)` : `Sunnah Ba'diyah ${sholatObj.name} (+5 Koin)`;
+      playAmalanSunnahSoundboard(label);
+    }
+  }
+
+  function updateTilawah(delta) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const prevScore = calculateDayScore(data, getCustomAmalanList());
+    const prev = data.tilawah || 0;
+    data.tilawah = Math.max(0, prev + delta);
+    saveDayData(key, data, prevScore);
+
+    if (data.tilawah > prev) {
+      playTilawahSoundboard(data.tilawah);
+    }
+  }
+
+  function updateLastRead(val) {
+    localStorage.setItem('mutabaah_last_read', val);
+  }
+
+  function tapTasbih() {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.tasbih = (data.tasbih || 0) + 1;
+    saveDayData(key, data, calculateDayScore(data, getCustomAmalanList()));
+
+    playNotes([{ freq: 620, duration: 0.06, delay: 0, type: 'sine', gainVal: 0.14 }]);
+    if (data.tasbih % 33 === 0) {
+      playTasbihMilestoneSoundboard(data.tasbih);
+    }
+  }
+
+  function resetTasbih() {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.tasbih = 0;
+    saveDayData(key, data, calculateDayScore(data, getCustomAmalanList()));
+  }
+
+  function toggleAmalan(id) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const prevScore = calculateDayScore(data, getCustomAmalanList());
+    const amalanList = getCustomAmalanList();
+    const amalanObj = amalanList.find(a => a.id === id);
+
+    data.amalan[id] = !data.amalan[id];
+    saveDayData(key, data, prevScore);
+
+    if (data.amalan[id] && amalanObj) {
+      playAmalanSunnahSoundboard(amalanObj.name);
+    }
+  }
+
+  function addCustomAmalan(e) {
+    e.preventDefault();
+    const input = document.getElementById('newAmalanInput');
+    const name = input.value.trim();
+    if (!name) return;
+
+    const list = getCustomAmalanList();
+    list.push({ id: 'custom_' + Date.now(), name });
+    saveCustomAmalanList(list);
+    input.value = '';
+    render();
+  }
+
+  function deleteAmalan(id) {
+    const list = getCustomAmalanList().filter(item => item.id !== id);
+    saveCustomAmalanList(list);
+    render();
+  }
+
+  function calculateDayScore(data, amalanList) {
+    if (charGender === 'cewe' && udzurMode) {
+      const totalPoints = amalanList.length + 1;
+      let earned = 0;
+      amalanList.forEach(a => { if (data.amalan[a.id]) earned += 1; });
+      if ((data.tasbih || 0) >= 33 || (data.tilawah || 0) > 0) earned += 1;
+      return Math.round((earned / totalPoints) * 100);
+    }
+
+    let totalPoints = 5 + amalanList.length + 1;
+    let earned = 0;
+
+    SHOLAT_LIST.forEach(s => {
+      if (data.sholat[s.id]?.done) earned += 1;
+    });
+
+    amalanList.forEach(a => {
+      if (data.amalan[a.id]) earned += 1;
+    });
+
+    if (data.tilawah > 0) earned += 1;
+
+    return Math.round((earned / totalPoints) * 100);
+  }
+
+  function calculateStreak() {
+    let streak = 0;
+    let checkDate = new Date();
+    while (true) {
+      const key = formatDateKey(checkDate);
+      const data = getDayData(key);
+      const hasActivity = SHOLAT_LIST.some(s => data.sholat[s.id]?.done)
+        || Object.values(data.amalan || {}).some(Boolean)
+        || (data.tilawah || 0) > 0
+        || (data.tasbih || 0) > 0;
+      const allSholatDone = SHOLAT_LIST.every(s => data.sholat[s.id]?.done);
+
+      if (allSholatDone || (charGender === 'cewe' && udzurMode && hasActivity)) {
+        streak++;
+        checkDate.setDate(checkDate.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function render() {
+    updateSoundBtnUI();
+    updateCharacterStageUI();
+    renderAvatar2D();
+    renderCoinsUI();
+    renderPrayerSchedule();
+
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const amalanList = getCustomAmalanList();
+    const times = getBandungPrayerTimes();
+
+    document.getElementById('currentDateText').textContent = formatReadableDate(selectedDate);
+    document.getElementById('streakBadge').textContent = `🔥 ${calculateStreak()} Hari`;
+
+    const sholatContainer = document.getElementById('sholatContainer');
+    sholatContainer.innerHTML = '';
+    let doneCount = 0;
+    let masjidCount = 0;
+
+    times.forEach(s => {
+      const state = data.sholat[s.id];
+      if (state.done) {
+        doneCount++;
+        if (state.location === 'masjid') masjidCount++;
+      }
+
+      const itemClass = state.done
+        ? (state.location === 'masjid' ? 'done' : 'done-rumah')
+        : '';
+
+      const div = document.createElement('div');
+      div.className = `sholat-item ${itemClass}`;
+      div.innerHTML = `
+        <div class="sholat-main">
+          <label class="sholat-name">
+            <input type="checkbox" ${state.done ? 'checked' : ''} onchange="toggleSholatDone('${s.id}')">
+            <span>${s.name} <small style="color:var(--muted); font-weight:500;">(${s.time})</small></span>
+          </label>
+          <div class="location-toggle">
+            <button type="button" class="loc-btn ${state.done && state.location === 'masjid' ? 'active-masjid' : ''}"
+              onclick="setSholatLocation('${s.id}', 'masjid')">🕌 Masjid (+25🪙)</button>
+            <button type="button" class="loc-btn ${state.done && state.location === 'rumah' ? 'active-rumah' : ''}"
+              onclick="setSholatLocation('${s.id}', 'rumah')">🏠 Rumah (+10🪙)</button>
+          </div>
+        </div>
+        ${(s.qabliyah || s.badiyah) ? `
+          <div class="rawatib-row">
+            ${s.qabliyah ? `<label><input type="checkbox" ${state.qabliyah ? 'checked' : ''} onchange="toggleRawatib('${s.id}', 'qabliyah')"> Sunnah Qabliyah (+5🪙)</label>` : ''}
+            ${s.badiyah ? `<label><input type="checkbox" ${state.badiyah ? 'checked' : ''} onchange="toggleRawatib('${s.id}', 'badiyah')"> Sunnah Ba'diyah (+5🪙)</label>` : ''}
+          </div>
+        ` : ''}
+      `;
+      sholatContainer.appendChild(div);
+    });
+
+    document.getElementById('masjidCounter').textContent = `${masjidCount}/5 di Masjid`;
+    document.getElementById('tilawahCount').textContent = data.tilawah || 0;
+    document.getElementById('tasbihCount').textContent = data.tasbih || 0;
+
+    const khatamPages = Math.min(604, getTotalKhatamPages());
+    const khatamPct = Math.round((khatamPages / 604) * 100);
+    document.getElementById('khatamLabel').textContent = `🎯 Progres Khatam (604 Hal): ${khatamPages} / 604 (${khatamPct}%)`;
+    document.getElementById('khatamBar').style.width = `${khatamPct}%`;
+    document.getElementById('lastReadInput').value = localStorage.getItem('mutabaah_last_read') || '';
+
+    const amalanContainer = document.getElementById('amalanContainer');
+    amalanContainer.innerHTML = '';
+    let sunnahDone = 0;
+
+    amalanList.forEach(item => {
+      const checked = !!data.amalan[item.id];
+      if (checked) sunnahDone++;
+
+      const div = document.createElement('div');
+      div.className = `amalan-item ${checked ? 'checked' : ''}`;
+      div.innerHTML = `
+        <label class="amalan-left">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAmalan('${item.id}')">
+          <span>${item.name}</span>
+        </label>
+        <button type="button" class="delete-btn" onclick="deleteAmalan('${item.id}')" title="Hapus">✕</button>
+      `;
+      amalanContainer.appendChild(div);
+    });
+
+    const score = calculateDayScore(data, amalanList);
+    document.getElementById('progressPercent').textContent = `${score}%`;
+    document.getElementById('progressBar').style.width = `${score}%`;
+
+    document.getElementById('statSholat').textContent = `${doneCount}/5`;
+    document.getElementById('statMasjid').textContent = `${masjidCount}/5`;
+    document.getElementById('statSunnah').textContent = `${sunnahDone}/${amalanList.length}`;
+
+    if (document.getElementById('appearancePanel').classList.contains('show')) {
+      renderAppearanceControls();
+    }
+
+    const chartEl = document.getElementById('weeklyChart');
+    chartEl.innerHTML = '';
+    const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(selectedDate);
+      d.setDate(d.getDate() - i);
+      const dKey = formatDateKey(d);
+      const dData = getDayData(dKey);
+      const dScore = calculateDayScore(dData, amalanList);
+
+      const col = document.createElement('div');
+      col.className = 'chart-col';
+      col.innerHTML = `
+        <div class="chart-bar-wrap" title="${dScore}%">
+          <div class="chart-bar" style="height: ${dScore}%;"></div>
+        </div>
+        <span class="chart-label">${dayNames[d.getDay()]}</span>
+      `;
+      chartEl.appendChild(col);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    render();
+    setInterval(renderPrayerSchedule, 30000);
+  });
+</script>
+</body>
+</html>
